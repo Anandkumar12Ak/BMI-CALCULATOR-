@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator - Health Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">BMI Health Dashboard</h1>
+            <p class="subtitle">Track your Body Mass Index with precision</p>
+        </header>
+
+        <div class="main-content">
+            Calculator Card
+            <div class="card calculator-card">
+                <h2 class="card-title">Calculate Your BMI</h2>
+
+                Unit Toggle
+                <div class="unit-toggle">
+                    <button class="toggle-btn active" data-unit="metric">Metric</button>
+                    <button class="toggle-btn" data-unit="imperial">Imperial</button>
+                </div>
+
+                Input Form
+                <form id="bmiForm" class="form">
+                    <div class="input-group">
+                        <label for="weight" class="label">
+                            Weight <span class="unit-label" id="weightUnit">(kg)</span>
+                        </label>
+                        <input type="number" id="weight" class="input" placeholder="Enter weight" step="0.1" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="height" class="label">
+                            Height <span class="unit-label" id="heightUnit">(cm)</span>
+                        </label>
+                        <input type="number" id="height" class="input" placeholder="Enter height" step="0.1" required>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Calculate BMI</button>
+                        <button type="button" class="btn btn-secondary" id="resetBtn">Reset</button>
+                    </div>
+                </form>
+            </div>
+
+            Speedometer Card
+            <div class="card speedometer-card" id="speedometerCard" style="display: none;">
+                <h2 class="card-title">Your BMI Reading</h2>
+
+                Digital Display
+                <div class="digital-display">
+                    <div class="display-value">
+                        <span class="bmi-number" id="bmiNumber">0.0</span>
+                        <span class="display-label">BMI</span>
+                    </div>
+                    <div class="display-category" id="displayCategory">
+                        <span class="category-text">---</span>
+                    </div>
+                </div>
+
+                Speedometer Gauge
+                <div class="speedometer">
+                    <svg class="speedometer-svg" viewBox="0 0 200 120">
+                         Background Arc 
+                        <path
+                            d="M 20 100 A 80 80 0 0 1 180 100"
+                            fill="none"
+                            stroke="rgba(255,255,255,0.1)"
+                            stroke-width="20"
+                            stroke-linecap="round"
+                        />
+                        
+                         Colored Segments 
+                        <path
+                            id="segment1"
+                            d="M 20 100 A 80 80 0 0 1 60 40"
+                            fill="none"
+                            stroke="#3b82f6"
+                            stroke-width="20"
+                            stroke-linecap="round"
+                            class="segment"
+                        />
+                        <path
+                            id="segment2"
+                            d="M 60 40 A 80 80 0 0 1 100 20"
+                            fill="none"
+                            stroke="#10b981"
+                            stroke-width="20"
+                            stroke-linecap="round"
+                            class="segment"
+                        />
+                        <path
+                            id="segment3"
+                            d="M 100 20 A 80 80 0 0 1 140 40"
+                            fill="none"
+                            stroke="#f59e0b"
+                            stroke-width="20"
+                            stroke-linecap="round"
+                            class="segment"
+                        />
+                        <path
+                            id="segment4"
+                            d="M 140 40 A 80 80 0 0 1 180 100"
+                            fill="none"
+                            stroke="#ef4444"
+                            stroke-width="20"
+                            stroke-linecap="round"
+                            class="segment"
+                        />
+                        
+                         Center Circle 
+                        <circle cx="100" cy="100" r="8" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+                        
+                         Needle 
+                        <line
+                            id="needle"
+                            x1="100"
+                            y1="100"
+                            x2="100"
+                            y2="35"
+                            stroke="#14b8a6"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            style="transform-origin: 100px 100px; transform: rotate(-90deg);"
+                        />
+                        
+                         Needle Glow 
+                        <line
+                            id="needleGlow"
+                            x1="100"
+                            y1="100"
+                            x2="100"
+                            y2="35"
+                            stroke="#14b8a6"
+                            stroke-width="6"
+                            stroke-linecap="round"
+                            opacity="0.3"
+                            style="transform-origin: 100px 100px; transform: rotate(-90deg); filter: blur(4px);"
+                        />
+                    </svg> Scale Labels
+                    <div class="scale-labels">
+                        <span class="scale-label" style="left: 5%;">15</span>
+                        <span class="scale-label" style="left: 25%;">20</span>
+                        <span class="scale-label" style="left: 50%;">25</span>
+                        <span class="scale-label" style="left: 75%;">30</span>
+                        <span class="scale-label" style="right: 5%;">35</span>
+                    </div>
+                </div>
+
+                Category Legend
+                <div class="category-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #3b82f6;"></span>
+                        <span class="legend-text">Underweight</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #10b981;"></span>
+                        <span class="legend-text">Normal</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #f59e0b;"></span>
+                        <span class="legend-text">Overweight</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #ef4444;"></span>
+                        <span class="legend-text">Obese</span>
+                    </div>
+                </div>
+            </div>
+
+            Results Card
+            <div class="card results-card" id="resultsCard" style="display: none;">
+                <h2 class="card-title">Health Assessment</h2>
+
+                <div class="result-content">
+                    <div class="result-badge" id="resultBadge">
+                        <span class="badge-icon">💪</span>
+                        <span class="badge-text" id="badgeText">Normal Weight</span>
+                    </div>
+
+                    <div class="result-description" id="resultDescription">
+                        Your BMI indicates a healthy weight range.
+                    </div>
+
+                    <div class="recommendations">
+                        <h3 class="recommendations-title">Recommendations</h3>
+                        <ul class="recommendations-list" id="recommendationsList">
+                            <li>Maintain a balanced diet</li>
+                            <li>Exercise regularly</li>
+                            <li>Stay hydrated</li>
+                        </ul>
+                    </div>
+
+                    <div class="ideal-weight" id="idealWeight">
+                        <span class="ideal-label">Ideal Weight Range:</span>
+                        <span class="ideal-value" id="idealValue">---</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        BMI Categories Reference
+        <div class="card categories-card">
+            <h2 class="card-title">BMI Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card underweight">
+                    <div class="category-header">
+                        <span class="category-icon">📉</span>
+                        <span class="category-name">Underweight</span>
+                    </div>
+                    <div class="category-range">&lt; 18.5</div>
+                </div>
+                <div class="category-card normal">
+                    <div class="category-header">
+                        <span class="category-icon">✅</span>
+                        <span class="category-name">Normal</span>
+                    </div>
+                    <div class="category-range">18.5 - 24.9</div>
+                </div>
+                <div class="category-card overweight">
+                    <div class="category-header">
+                        <span class="category-icon">⚠️</span>
+                        <span class="category-name">Overweight</span>
+                    </div>
+                    <div class="category-range">25 - 29.9</div>
+                </div>
+                <div class="category-card obese">
+                    <div class="category-header">
+                        <span class="category-icon">🚨</span>
+                        <span class="category-name">Obese</span>
+                    </div>
+                    <div class="category-range">≥ 30</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="BMI.JS"></script>
+</body>
+
+</html>
